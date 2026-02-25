@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Codian - Shop Smart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #F5F5F0;
+      --card-bg: #FFFFFF;
+      --text-primary: #1A1A1A;
+      --text-secondary: #6B6B6B;
+      --text-muted: #9A9A9A;
+      --accent: #1A1A1A;
+      --accent-gold: #E8B931;
+      --border: #E8E8E3;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      --header-blur: rgba(245,245,240,0.85);
+      --nav-blur: rgba(255,255,255,0.92);
+      --gallery-bg: linear-gradient(145deg, #f0ece4, #e8e4dc);
+      --thumb-bg: #f0ece4;
+      --hover-tint: rgba(0,0,0,0.04);
+      --detail-bg: var(--bg);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0D0D0D;
+      --card-bg: #1A1A1A;
+      --text-primary: #F0F0F0;
+      --text-secondary: #A0A0A0;
+      --text-muted: #666666;
+      --accent: #F0F0F0;
+      --accent-gold: #E8B931;
+      --border: #2A2A2A;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+      --header-blur: rgba(13,13,13,0.88);
+      --nav-blur: rgba(20,20,20,0.92);
+      --gallery-bg: linear-gradient(145deg, #222, #1a1a1a);
+      --thumb-bg: #222;
+      --hover-tint: rgba(255,255,255,0.06);
+      --detail-bg: var(--bg);
+    }
+
+    html {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    body {
+      max-width: 430px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      transition: background 0.4s ease;
+    }
+
+    /* ── Header ── */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-blur);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 16px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.4s ease;
+    }
+
+    .header-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-full);
+      border: none;
+      background: var(--card-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .header-btn:active { transform: scale(0.92); }
+
+    .header-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--text-primary);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .notif-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      background: #E84040;
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+    }
+
+    /* ── Dark Mode Toggle ── */
+    .theme-toggle {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-full);
+      border: none;
+      background: var(--card-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .theme-toggle:active { transform: scale(0.92); }
+
+    .theme-toggle .icon-sun,
+    .theme-toggle .icon-moon {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      stroke: var(--text-primary);
+      fill: none;
+      stroke-width: 2;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .theme-toggle .icon-sun {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    .theme-toggle .icon-moon {
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.5);
+    }
+
+    [data-theme="dark"] .theme-toggle .icon-sun {
+      opacity: 0;
+      transform: rotate(90deg) scale(0.5);
+    }
+
+    [data-theme="dark"] .theme-toggle .icon-moon {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    /* ── Filter Bar ── */
+    .filter-bar {
+      padding: 12px 20px;
+      overflow-x: auto;
+      display: flex;
+      gap: 8px;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+
+    .filter-chip {
+      flex-shrink: 0;
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .filter-chip.active {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .filter-chip:active { transform: scale(0.95); }
+
+    .filter-chip svg { width: 14px; height: 14px; }
+
+    /* ── Feed ── */
+    .feed {
+      padding: 4px 16px 100px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ── Product Card ── */
+    .product-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.3s ease, transform 0.3s ease, background 0.4s ease;
+    }
+
+    .product-card:hover { box-shadow: var(--shadow-md); }
+
+    .card-header {
+      padding: 18px 20px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .product-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .stars { display: flex; gap: 2px; }
+
+    .star {
+      width: 14px;
+      height: 14px;
+      fill: var(--accent-gold);
+    }
+
+    .star-empty {
+      width: 14px;
+      height: 14px;
+      fill: #ddd;
+    }
+
+    [data-theme="dark"] .star-empty { fill: #444; }
+
+    .rating-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .card-badge {
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-new { background: #E8F5E9; color: #2E7D32; }
+    .badge-sale { background: #FFF3E0; color: #E65100; }
+    .badge-hot { background: #FFEBEE; color: #C62828; }
+
+    [data-theme="dark"] .badge-new { background: #1B3A1F; color: #66BB6A; }
+    [data-theme="dark"] .badge-sale { background: #3E2723; color: #FFB74D; }
+    [data-theme="dark"] .badge-hot { background: #3E1B1B; color: #EF5350; }
+
+    /* Image Gallery */
+    .gallery-main {
+      position: relative;
+      margin: 0 16px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 4/3.5;
+      background: var(--gallery-bg);
+      cursor: pointer;
+    }
+
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-main:hover img { transform: scale(1.03); }
+
+    .gallery-nav {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+    }
+
+    .gallery-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .gallery-dot.active {
+      background: #fff;
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* Thumbnails */
+    .thumbnails {
+      padding: 12px 16px 0;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .thumbnails::-webkit-scrollbar { display: none; }
+
+    .thumb {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: var(--thumb-bg);
+    }
+
+    .thumb.active { border-color: var(--accent); }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Card Body */
+    .card-body {
+      padding: 14px 20px 0;
+      cursor: pointer;
+    }
+
+    .product-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .view-more {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--text-primary);
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .view-more:hover { opacity: 0.7; }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .price {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+    }
+
+    .price-original {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .price-discount {
+      font-size: 12px;
+      font-weight: 700;
+      color: #2E7D32;
+      background: #E8F5E9;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+    }
+
+    [data-theme="dark"] .price-discount {
+      background: #1B3A1F;
+      color: #66BB6A;
+    }
+
+    /* Card Footer */
+    .card-footer {
+      padding: 14px 20px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .social-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-full);
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .social-btn:active { transform: scale(0.88); }
+    .social-btn:hover { background: var(--hover-tint); }
+
+    .social-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--text-secondary);
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    .social-btn.liked svg {
+      stroke: #E84040;
+      fill: #E84040;
+    }
+
+    .cta-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-wishlist {
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border);
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-wishlist:hover { border-color: var(--text-primary); }
+    .btn-wishlist:active { transform: scale(0.96); }
+
+    .btn-wishlist svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--text-primary);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .btn-buy {
+      padding: 12px 28px;
+      border-radius: var(--radius-full);
+      border: none;
+      background: var(--accent);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(26,26,26,0.25);
+    }
+
+    .btn-buy:hover {
+      box-shadow: 0 6px 20px rgba(26,26,26,0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-buy:active { transform: scale(0.96) translateY(0); }
+
+    .card-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 20px;
+    }
+
+    /* ── Bottom Nav ── */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: var(--nav-blur);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 8px 20px;
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      z-index: 100;
+      transition: background 0.4s ease;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+    }
+
+    .nav-item:active { transform: scale(0.9); }
+
+    .nav-item svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--text-muted);
+      fill: none;
+      stroke-width: 1.8;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item span {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-item.active svg {
+      stroke: var(--text-primary);
+      stroke-width: 2.2;
+    }
+
+    .nav-item.active span { color: var(--text-primary); }
+
+    /* ── Search Overlay ── */
+    .search-overlay {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: 100%;
+      background: var(--bg);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .search-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .search-bar-container {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: var(--card-bg);
+      border-radius: var(--radius-full);
+      padding: 12px 18px;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-input-wrap svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--text-muted);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      background: none;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .search-input::placeholder { color: var(--text-muted); }
+
+    .search-cancel {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .search-suggestions { padding: 12px 20px; }
+
+    .search-section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .search-tag {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      background: var(--card-bg);
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0 6px 8px 0;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .search-tag:hover {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    /* ── Product Detail Overlay ── */
+    .detail-overlay {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      width: 100%;
+      max-width: 430px;
+      height: 100%;
+      z-index: 300;
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+
+    .detail-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .detail-overlay.open .detail-backdrop {
+      opacity: 1;
+    }
+
+    .detail-overlay.open {
+      pointer-events: all;
+    }
+
+    .detail-sheet {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-height: 95vh;
+      background: var(--card-bg);
+      border-radius: 28px 28px 0 0;
+      overflow-y: auto;
+      transform: translateY(100%);
+      transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+      scrollbar-width: none;
+    }
+
+    .detail-sheet::-webkit-scrollbar { display: none; }
+
+    .detail-overlay.open .detail-sheet {
+      transform: translateY(0);
+    }
+
+    .detail-handle {
+      width: 40px;
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      margin: 12px auto 0;
+    }
+
+    .detail-close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.2s;
+    }
+
+    .detail-close:active { transform: scale(0.9); }
+
+    .detail-close svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--text-primary);
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    .detail-image-wrap {
+      margin: 20px 20px 0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 1/1;
+      background: var(--gallery-bg);
+    }
+
+    .detail-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .detail-content {
+      padding: 24px 24px 32px;
+    }
+
+    .detail-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .detail-product-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .detail-price-tag {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .detail-rating {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .detail-rating .stars { display: flex; gap: 3px; }
+    .detail-rating .star { width: 18px; height: 18px; }
+
+    .detail-rating-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Color Selector */
+    .detail-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .color-options {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .color-swatch .swatch-inner {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+    }
+
+    .color-swatch.active {
+      border-color: var(--accent);
+    }
+
+    .color-swatch:hover .swatch-inner {
+      transform: scale(1.1);
+    }
+
+    .color-swatch:active .swatch-inner {
+      transform: scale(0.9);
+    }
+
+    .color-name {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    /* Detail Description */
+    .detail-desc-full {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    /* Detail Features */
+    .detail-features {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg);
+      border-radius: var(--radius-md);
+      transition: background 0.4s ease;
+    }
+
+    .feature-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--card-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feature-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--text-primary);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .feature-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .feature-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Detail CTA */
+    .detail-cta {
+      display: flex;
+      gap: 12px;
+    }
+
+    .detail-cta .btn-wishlist {
+      flex: 1;
+      justify-content: center;
+      padding: 16px;
+      font-size: 14px;
+    }
+
+    .detail-cta .btn-buy {
+      flex: 2;
+      padding: 16px 28px;
+      font-size: 15px;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .product-card {
+      animation: fadeInUp 0.5s ease both;
+    }
+
+    .product-card:nth-child(1) { animation-delay: 0.05s; }
+    .product-card:nth-child(2) { animation-delay: 0.15s; }
+    .product-card:nth-child(3) { animation-delay: 0.25s; }
+    .product-card:nth-child(4) { animation-delay: 0.35s; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--accent);
+      color: var(--bg);
+      padding: 12px 24px;
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 400;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .gallery-main::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.03));
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-brand">Codian</div>
+    <div class="header-actions">
+      <button class="header-btn" id="searchBtn" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      </button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="header-btn" aria-label="Notifications">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="notif-badge"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <button class="filter-chip active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="20" cy="12" r="1"/></svg>
+      All
+    </button>
+    <button class="filter-chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+      Color
+    </button>
+    <button class="filter-chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Price
+    </button>
+    <button class="filter-chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+      Brand
+    </button>
+    <button class="filter-chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Rating
+    </button>
+    <button class="filter-chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/></svg>
+      Delivery
+    </button>
+  </div>
+
+  <!-- Product Feed -->
+  <div class="feed" id="feed"></div>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-bar-container">
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input class="search-input" type="text" placeholder="Search products, brands..." id="searchInput" />
+      </div>
+      <button class="search-cancel" id="searchCancel">Cancel</button>
+    </div>
+    <div class="search-suggestions">
+      <div class="search-section-title">Trending</div>
+      <span class="search-tag">Headphones</span>
+      <span class="search-tag">Smart Watch</span>
+      <span class="search-tag">Water Bottle</span>
+      <span class="search-tag">Earbuds</span>
+      <span class="search-tag">Speakers</span>
+      <span class="search-tag">Phone Cases</span>
+    </div>
+  </div>
+
+  <!-- Product Detail Overlay -->
+  <div class="detail-overlay" id="detailOverlay">
+    <div class="detail-backdrop" id="detailBackdrop"></div>
+    <div class="detail-sheet" id="detailSheet">
+      <div class="detail-handle"></div>
+      <button class="detail-close" id="detailClose">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="detail-image-wrap">
+        <img id="detailImg" src="" alt="" />
+      </div>
+      <div class="detail-content">
+        <div class="detail-title-row">
+          <h2 class="detail-product-title" id="detailTitle"></h2>
+          <span class="detail-price-tag" id="detailPrice"></span>
+        </div>
+        <div class="detail-rating" id="detailRating"></div>
+
+        <div class="detail-section-title">Available Colors</div>
+        <div class="color-options" id="detailColors"></div>
+        <div class="color-name" id="detailColorName"></div>
+
+        <div class="detail-section-title">Description</div>
+        <p class="detail-desc-full" id="detailDesc"></p>
+
+        <div class="detail-section-title">Highlights</div>
+        <div class="detail-features" id="detailFeatures"></div>
+
+        <div class="detail-cta">
+          <button class="btn-wishlist">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Wishlist
+          </button>
+          <button class="btn-buy" id="detailBuyBtn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-item">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <span>Explore</span>
+    </button>
+    <button class="nav-item">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span>Cart</span>
+    </button>
+    <button class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>Wishlist</span>
+    </button>
+    <button class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ── Product Data ──
+    const products = [
+      {
+        id: 1,
+        title: 'Headphones XI',
+        rating: 4.8,
+        reviews: 1254,
+        badge: 'New',
+        badgeClass: 'badge-new',
+        mainImage: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80',
+        thumbs: [
+          'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100&q=60',
+          'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=100&q=60',
+          'https://images.unsplash.com/photo-1484704849700-f032a568e944?w=100&q=60',
+          'https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?w=100&q=60'
+        ],
+        desc: 'The new Headphones XI delivers crystal-clear audio with active noise cancellation, ensuring a premium listening experience for music lovers and professionals alike.',
+        fullDesc: 'The Headphones XI redefines audio excellence with its 40mm custom drivers delivering deep bass, balanced mids, and crisp highs. Advanced Active Noise Cancellation (ANC) blocks out 98% of ambient noise, while Transparency Mode lets you stay aware of your surroundings. With up to 30 hours of battery life, ultra-soft memory foam ear cushions, and seamless Bluetooth 5.3 connectivity, these headphones are designed for all-day comfort and uncompromising sound quality. Foldable design makes them travel-friendly.',
+        price: 'Rs 3,999',
+        originalPrice: 'Rs 5,499',
+        discount: '27% OFF',
+        galleryBg: '',
+        colors: [
+          { name: 'Midnight Black', hex: '#1A1A1A' },
+          { name: 'Pearl White', hex: '#F5F0E8' },
+          { name: 'Rose Gold', hex: '#B76E79' },
+          { name: 'Ocean Blue', hex: '#4A7C8F' },
+          { name: 'Forest Green', hex: '#4A7C59' }
+        ],
+        features: [
+          { icon: 'headphones', title: 'Active Noise Cancellation', sub: '98% ambient noise reduction' },
+          { icon: 'battery', title: '30 Hours Battery', sub: 'Quick charge: 10 min = 3 hrs' },
+          { icon: 'bluetooth', title: 'Bluetooth 5.3', sub: 'Seamless multi-device pairing' },
+          { icon: 'mic', title: 'Built-in Microphone', sub: 'Crystal clear calls' }
+        ]
+      },
+      {
+        id: 2,
+        title: 'UV-E Water Bottle',
+        rating: 4.9,
+        reviews: 1254,
+        badge: 'Hot',
+        badgeClass: 'badge-hot',
+        mainImage: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600&q=80',
+        thumbs: [
+          'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=100&q=60',
+          'https://images.unsplash.com/photo-1570831739435-6601aa3fa4fb?w=100&q=60',
+          'https://images.unsplash.com/photo-1523362628745-0c100fc988a0?w=100&q=60'
+        ],
+        desc: 'Self-cleaning UV-E water bottle with smart temperature display. Purifies water in 60 seconds using UV-C LED technology, keeping you hydrated and healthy.',
+        fullDesc: 'The UV-E Water Bottle combines cutting-edge UV-C LED purification technology with elegant design. It eliminates 99.99% of bacteria and viruses in just 60 seconds. The smart LED temperature display shows your water\'s exact temperature in real time. Made from premium 18/8 stainless steel, it keeps beverages cold for 24 hours or hot for 12 hours. The 500ml capacity is perfect for daily use, workouts, and travel. Rechargeable via USB-C with a battery that lasts 30+ purification cycles per charge.',
+        price: 'Rs 3,999',
+        originalPrice: 'Rs 4,999',
+        discount: '20% OFF',
+        galleryBg: 'linear-gradient(145deg, #e4ece8, #dce8e0)',
+        colors: [
+          { name: 'Sage Green', hex: '#8BA888' },
+          { name: 'Midnight Black', hex: '#1A1A1A' },
+          { name: 'Arctic White', hex: '#F0F0F0' },
+          { name: 'Blush Pink', hex: '#E8B4B8' }
+        ],
+        features: [
+          { icon: 'zap', title: 'UV-C Purification', sub: 'Kills 99.99% bacteria in 60s' },
+          { icon: 'thermometer', title: 'Smart Temperature', sub: 'Real-time LED display' },
+          { icon: 'clock', title: '24hr Cold / 12hr Hot', sub: 'Double-wall insulation' },
+          { icon: 'battery', title: 'USB-C Rechargeable', sub: '30+ cycles per charge' }
+        ]
+      },
+      {
+        id: 3,
+        title: 'AirPods Pro Max',
+        rating: 4.2,
+        reviews: 876,
+        badge: 'Sale',
+        badgeClass: 'badge-sale',
+        mainImage: 'https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=600&q=80',
+        thumbs: [
+          'https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=100&q=60',
+          'https://images.unsplash.com/photo-1590658268037-6bf12f032f55?w=100&q=60',
+          'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=100&q=60'
+        ],
+        desc: 'Premium wireless earbuds with spatial audio and adaptive transparency. Up to 30 hours battery life with MagSafe charging case.',
+        fullDesc: 'AirPods Pro Max delivers an immersive spatial audio experience with dynamic head tracking. The adaptive transparency mode intelligently adjusts to your environment, letting you hear what matters while filtering out harmful noise levels. Powered by the H2 chip, these earbuds deliver computational audio that adapts to your ear shape in real time. The silicone ear tips come in four sizes for a customized, secure fit. With up to 6 hours of listening time and 30 hours total with the MagSafe charging case, your music never has to stop.',
+        price: 'Rs 6,499',
+        originalPrice: 'Rs 8,999',
+        discount: '28% OFF',
+        galleryBg: 'linear-gradient(145deg, #eae6f0, #e0dce8)',
+        colors: [
+          { name: 'Space White', hex: '#F0ECE4' },
+          { name: 'Deep Black', hex: '#1A1A1A' },
+          { name: 'Lavender', hex: '#C4A8D8' },
+          { name: 'Coral Red', hex: '#D85A5A' }
+        ],
+        features: [
+          { icon: 'music', title: 'Spatial Audio', sub: 'Dynamic head tracking' },
+          { icon: 'shield', title: 'Adaptive Transparency', sub: 'Intelligent environment filter' },
+          { icon: 'battery', title: '30 Hours Total', sub: 'MagSafe wireless charging' },
+          { icon: 'droplet', title: 'IPX4 Water Resistant', sub: 'Sweat and splash proof' }
+        ]
+      },
+      {
+        id: 4,
+        title: 'Smart Watch Ultra',
+        rating: 4.9,
+        reviews: 2341,
+        badge: 'New',
+        badgeClass: 'badge-new',
+        mainImage: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80',
+        thumbs: [
+          'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&q=60',
+          'https://images.unsplash.com/photo-1546868871-af0de0ae72be?w=100&q=60',
+          'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=100&q=60',
+          'https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=100&q=60'
+        ],
+        desc: 'Next-gen smartwatch with always-on Retina display, advanced health monitoring, and 72-hour battery life. Built for adventure seekers.',
+        fullDesc: 'Smart Watch Ultra is engineered for extreme performance and everyday elegance. The 49mm titanium case houses a stunning always-on Retina display at 2000 nits brightness, readable even in direct sunlight. Advanced health sensors track heart rate, blood oxygen, ECG, temperature, and sleep stages with medical-grade accuracy. Built-in dual-frequency GPS provides precise location tracking for hiking, running, and diving up to 100m. With 72-hour battery life, a customizable Action Button, and compatibility with hundreds of workout types, this watch is your ultimate companion.',
+        price: 'Rs 12,999',
+        originalPrice: 'Rs 16,499',
+        discount: '21% OFF',
+        galleryBg: 'linear-gradient(145deg, #e6e8ec, #dce0e6)',
+        colors: [
+          { name: 'Titanium Silver', hex: '#C0C0C0' },
+          { name: 'Midnight Black', hex: '#1A1A1A' },
+          { name: 'Alpine Orange', hex: '#E87830' },
+          { name: 'Ocean Blue', hex: '#4A7C8F' }
+        ],
+        features: [
+          { icon: 'monitor', title: 'Always-On Retina', sub: '2000 nits brightness' },
+          { icon: 'heart', title: 'Health Monitoring', sub: 'ECG, SpO2, Temperature' },
+          { icon: 'battery', title: '72-Hour Battery', sub: 'Fast magnetic charging' },
+          { icon: 'compass', title: 'Dual GPS + Dive', sub: 'Water resistant 100m' }
+        ]
+      }
+    ];
+
+    // ── Feature Icons SVG Map ──
+    const featureIcons = {
+      headphones: '<svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
+      battery: '<svg viewBox="0 0 24 24"><rect x="1" y="6" width="18" height="12" rx="2" ry="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg>',
+      bluetooth: '<svg viewBox="0 0 24 24"><polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/></svg>',
+      mic: '<svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>',
+      zap: '<svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+      thermometer: '<svg viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>',
+      clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+      music: '<svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+      shield: '<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+      droplet: '<svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+      monitor: '<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+      heart: '<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+      compass: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>'
+    };
+
+    // ── Render Product Cards ──
+    const feed = document.getElementById('feed');
+
+    function renderStars(rating) {
+      const full = Math.floor(rating);
+      let html = '<div class="stars">';
+      for (let i = 0; i < 5; i++) {
+        if (i < full) {
+          html += '<svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+        } else {
+          html += '<svg class="star-empty" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+        }
+      }
+      html += '</div>';
+      return html;
+    }
+
+    products.forEach(p => {
+      const bgStyle = p.galleryBg ? `style="background: ${p.galleryBg};"` : '';
+      const dotsHtml = p.thumbs.map((_, i) => `<button class="gallery-dot${i === 0 ? ' active' : ''}"></button>`).join('');
+      const thumbsHtml = p.thumbs.map((t, i) => `<div class="thumb${i === 0 ? ' active' : ''}"><img src="${t}" alt="View ${i+1}" /></div>`).join('');
+
+      feed.innerHTML += `
+        <article class="product-card" data-product-id="${p.id}">
+          <div class="card-header">
+            <div>
+              <h2 class="product-title">${p.title}</h2>
+              <div class="rating-row">
+                ${renderStars(p.rating)}
+                <span class="rating-text">${p.rating} (${p.reviews.toLocaleString()})</span>
+              </div>
+            </div>
+            <span class="card-badge ${p.badgeClass}">${p.badge}</span>
+          </div>
+          <div class="gallery-main clickable-detail" ${bgStyle}>
+            <img src="${p.mainImage}" alt="${p.title}" />
+            <div class="gallery-nav">${dotsHtml}</div>
+          </div>
+          <div class="thumbnails">${thumbsHtml}</div>
+          <div class="card-body clickable-detail">
+            <p class="product-desc">${p.desc}</p>
+            <a class="view-more">View more</a>
+            <div class="price-row">
+              <span class="price">${p.price}</span>
+              <span class="price-original">${p.originalPrice}</span>
+              <span class="price-discount">${p.discount}</span>
+            </div>
+          </div>
+          <div class="card-divider"></div>
+          <div class="card-footer">
+            <div class="social-actions">
+              <button class="social-btn like-btn" aria-label="Like">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="social-btn" aria-label="Comment">
+                <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </button>
+              <button class="social-btn" aria-label="Share">
+                <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+            <div class="cta-group">
+              <button class="btn-wishlist wishlist-btn">
+                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                Wishlist
+              </button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </article>
+      `;
+    });
+
+    // ── Dark Mode Toggle ──
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    const savedTheme = localStorage.getItem('codian-theme');
+    if (savedTheme) html.setAttribute('data-theme', savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      const newTheme = isDark ? 'light' : 'dark';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('codian-theme', newTheme);
+      showToast(isDark ? 'Light mode' : 'Dark mode');
+    });
+
+    // ── Filter chips ──
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+      });
+    });
+
+    // ── Like buttons ──
+    document.querySelectorAll('.like-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('liked');
+        showToast(btn.classList.contains('liked') ? 'Added to favorites' : 'Removed from favorites');
+      });
+    });
+
+    // ── Wishlist buttons ──
+    document.querySelectorAll('.wishlist-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        btn.classList.toggle('wishlisted');
+        if (btn.classList.contains('wishlisted')) {
+          btn.style.background = 'var(--accent)';
+          btn.style.color = 'var(--bg)';
+          btn.style.borderColor = 'var(--accent)';
+          showToast('Added to wishlist');
+        } else {
+          btn.style.background = 'transparent';
+          btn.style.color = 'var(--text-primary)';
+          btn.style.borderColor = 'var(--border)';
+          showToast('Removed from wishlist');
+        }
+      });
+    });
+
+    // ── Buy Now ──
+    document.querySelectorAll('.btn-buy').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showToast('Added to cart!');
+      });
+    });
+
+    // ── Thumbnails ──
+    document.querySelectorAll('.product-card').forEach(card => {
+      const thumbs = card.querySelectorAll('.thumb');
+      const mainImg = card.querySelector('.gallery-main img');
+      const dots = card.querySelectorAll('.gallery-dot');
+
+      thumbs.forEach((thumb, i) => {
+        thumb.addEventListener('click', () => {
+          thumbs.forEach(t => t.classList.remove('active'));
+          thumb.classList.add('active');
+          mainImg.src = thumb.querySelector('img').src.replace('w=100', 'w=600').replace('q=60', 'q=80');
+          dots.forEach(d => d.classList.remove('active'));
+          if (dots[i]) dots[i].classList.add('active');
+        });
+      });
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          dots.forEach(d => d.classList.remove('active'));
+          dot.classList.add('active');
+          if (thumbs[i]) {
+            thumbs.forEach(t => t.classList.remove('active'));
+            thumbs[i].classList.add('active');
+            mainImg.src = thumbs[i].querySelector('img').src.replace('w=100', 'w=600').replace('q=60', 'q=80');
+          }
+        });
+      });
+    });
+
+    // ── Product Detail Overlay ──
+    const detailOverlay = document.getElementById('detailOverlay');
+    const detailBackdrop = document.getElementById('detailBackdrop');
+    const detailClose = document.getElementById('detailClose');
+    const detailSheet = document.getElementById('detailSheet');
+
+    function openDetail(productId) {
+      const p = products.find(x => x.id === productId);
+      if (!p) return;
+
+      document.getElementById('detailImg').src = p.mainImage;
+      document.getElementById('detailTitle').textContent = p.title;
+      document.getElementById('detailPrice').textContent = p.price;
+
+      // Rating
+      const ratingEl = document.getElementById('detailRating');
+      ratingEl.innerHTML = renderStars(p.rating) + `<span class="detail-rating-text">${p.rating} (${p.reviews.toLocaleString()} reviews)</span>`;
+
+      // Colors
+      const colorsEl = document.getElementById('detailColors');
+      colorsEl.innerHTML = p.colors.map((c, i) =>
+        `<div class="color-swatch${i === 0 ? ' active' : ''}" data-color-name="${c.name}" onclick="selectColor(this, '${c.name}')">
+          <div class="swatch-inner" style="background: ${c.hex};"></div>
+        </div>`
+      ).join('');
+      document.getElementById('detailColorName').textContent = p.colors[0].name;
+
+      // Description
+      document.getElementById('detailDesc').textContent = p.fullDesc;
+
+      // Features
+      const featuresEl = document.getElementById('detailFeatures');
+      featuresEl.innerHTML = p.features.map(f =>
+        `<div class="feature-item">
+          <div class="feature-icon">${featureIcons[f.icon] || ''}</div>
+          <div>
+            <div class="feature-text">${f.title}</div>
+            <div class="feature-sub">${f.sub}</div>
+          </div>
+        </div>`
+      ).join('');
+
+      detailOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      detailSheet.scrollTop = 0;
+    }
+
+    function closeDetail() {
+      detailOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    window.selectColor = function(el, name) {
+      el.parentElement.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('detailColorName').textContent = name;
+    };
+
+    // Click on gallery or card body to open detail
+    document.querySelectorAll('.clickable-detail').forEach(el => {
+      el.addEventListener('click', (e) => {
+        if (e.target.closest('.gallery-dot') || e.target.closest('.gallery-nav')) return;
+        const card = el.closest('.product-card');
+        const productId = parseInt(card.getAttribute('data-product-id'));
+        openDetail(productId);
+      });
+    });
+
+    // Also open via "View more"
+    document.querySelectorAll('.view-more').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const card = link.closest('.product-card');
+        const productId = parseInt(card.getAttribute('data-product-id'));
+        openDetail(productId);
+      });
+    });
+
+    detailClose.addEventListener('click', closeDetail);
+    detailBackdrop.addEventListener('click', closeDetail);
+
+    document.getElementById('detailBuyBtn').addEventListener('click', () => {
+      showToast('Added to cart!');
+    });
+
+    // ── Search ──
+    const searchBtn = document.getElementById('searchBtn');
+    const searchOverlay = document.getElementById('searchOverlay');
+    const searchCancel = document.getElementById('searchCancel');
+    const searchInput = document.getElementById('searchInput');
+
+    searchBtn.addEventListener('click', () => {
+      searchOverlay.classList.add('open');
+      setTimeout(() => searchInput.focus(), 300);
+    });
+
+    searchCancel.addEventListener('click', () => {
+      searchOverlay.classList.remove('open');
+      searchInput.value = '';
+    });
+
+    document.querySelectorAll('.search-tag').forEach(tag => {
+      tag.addEventListener('click', () => {
+        searchInput.value = tag.textContent;
+      });
+    });
+
+    // ── Bottom nav ──
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        item.classList.add('active');
+      });
+    });
+
+    // ── Toast ──
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>
